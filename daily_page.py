@@ -38,12 +38,20 @@ def conversation_lesson(submission):
 
 
 def build_record_rows(lessons, submissions):
-    result = [dict(row, conversation_id='') for row in lessons]
+    result = []
     for submission in submissions:
         lesson = conversation_lesson(submission)
         if lesson:
             result.append({'study_date': submission['study_date'], 'korean': lesson['korean'],
                            'pattern': lesson['pattern'], 'conversation_id': submission['id']})
+    # Auto-registered conversation lessons already have their own feedback row.
+    conversation_keys = {(row['study_date'], row['korean'].strip(), row['pattern'].strip())
+                         for row in result}
+    for row in lessons:
+        key = (row['study_date'], row['korean'].strip(), row['pattern'].strip())
+        if row.get('source') == 'chatgpt_conversation' and key in conversation_keys:
+            continue
+        result.append(dict(row, conversation_id=''))
     return sorted(result, key=lambda row: row['study_date'], reverse=True)
 
 
@@ -82,7 +90,7 @@ def render_daily_page():
         rows = []
         offset = 0
         while True:
-            batch = service.rows('english_lessons', select='study_date,korean,pattern',
+            batch = service.rows('english_lessons', select='study_date,korean,pattern,source:lesson->>source',
                                  order='study_date.desc', limit='500', offset=str(offset))
             rows.extend(batch)
             if len(batch) < 500:
