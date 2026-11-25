@@ -743,6 +743,7 @@ with st.sidebar:
             "메뉴",
             [
                 "문장 학습",
+                "영어 문법",
                 "Everyday Expression",
                 "이전 Everyday 기록",
                 "나의 학습장",
@@ -946,6 +947,11 @@ if page == "문장 학습":
 # ---------------------------------------------------------
 # 페이지 2: 학습장
 # ---------------------------------------------------------
+elif page == "영어 문법":
+    from grammar_page import render_grammar_page
+
+    render_grammar_page(get_connection)
+
 elif page == "Everyday Expression":
     from daily_page import render_daily_page
     render_daily_page()
