@@ -44,6 +44,11 @@ def build_record_rows(lessons, submissions):
         if lesson:
             result.append({'study_date': submission['study_date'], 'korean': lesson['korean'],
                            'pattern': lesson['pattern'], 'conversation_id': submission['id']})
+    lesson_dates = {row['study_date'] for row in lessons}
+    for submission in submissions:
+        if not conversation_lesson(submission) and submission['study_date'] not in lesson_dates:
+            result.append({'study_date': submission['study_date'], 'korean': submission['draft'],
+                           'pattern': '기본문제 없이 저장한 답안', 'conversation_id': ''})
     # Auto-registered conversation lessons already have their own feedback row.
     conversation_keys = {(row['study_date'], row['korean'].strip(), row['pattern'].strip())
                          for row in result}
@@ -96,7 +101,16 @@ def render_daily_page():
             if len(batch) < 500:
                 break
             offset += len(batch)
-        months = sorted({r['study_date'][:7] for r in rows} | {korean_today()[:7]}, reverse=True)
+        submitted_months = set()
+        offset = 0
+        while True:
+            batch = service.rows('english_submissions', select='study_date',
+                                 profile_id='eq.' + profile, offset=str(offset), limit='500')
+            submitted_months.update(r['study_date'][:7] for r in batch)
+            if len(batch) < 500:
+                break
+            offset += len(batch)
+        months = sorted({r['study_date'][:7] for r in rows} | submitted_months | {korean_today()[:7]}, reverse=True)
         month = st.selectbox('학습 월', months, key='cloud_month')
         year, number = map(int, month.split('-'))
         month_rows = [r for r in rows if r['study_date'].startswith(month)]
@@ -208,7 +222,7 @@ def render_daily_page():
                 with st.spinner('답변을 저장하고 첨삭하고 있습니다…'):
                     result = service.submit(selected, draft, profile)
                 if result:
-                    st.success('첨삭 결과를 저장했습니다.')
+                    st.success('첨삭 결과를 저장했습니다.' if result.get('feedback') else '답변을 저장했습니다. 기본문제 등록 후 첨삭할 수 있습니다.')
                 else:
                     st.info('처리 중인 답변입니다. 잠시 후 기록을 새로고침해 주세요.')
             with st.expander('정답 · 핵심 패턴 · 예문 · 문법 설명'):
@@ -221,6 +235,20 @@ def render_daily_page():
                 # as an answer to the unrelated daily question.
                 if conversation_lesson(submission):
                     continue
+                with st.container(border=True):
+                    render_feedback(submission)
+        else:
+            missing_day = st.date_input('기본문제 없이 답안 저장',
+                                       value=date.fromisoformat(selected) if selected else date.fromisoformat(korean_today()))
+            with st.form('standalone_answer'):
+                draft = st.text_area('내가 작성한 영어', max_chars=3000)
+                save = st.form_submit_button('답안 저장', type='primary')
+            if save:
+                result = service.submit(missing_day.isoformat(), draft, profile)
+                if result:
+                    st.success('답변을 저장했습니다.')
+            for submission in service.rows('english_submissions', profile_id='eq.' + profile,
+                                           study_date='eq.' + missing_day.isoformat(), order='created_at.desc'):
                 with st.container(border=True):
                     render_feedback(submission)
         if st.button('기록 새로고침'):

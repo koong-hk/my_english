@@ -36,25 +36,24 @@ def open_grammar(lesson_id=None, editing=False):
     st.session_state.pop("grammar_editor_revision", None)
 
 
-def render_grammar_page(connect):
+def render_grammar_page(connect, cloud=None):
     st.title("영어 문법")
     selected_id = st.session_state.get("grammar_lesson_id")
     editing = st.session_state.get("grammar_editing", False)
 
     try:
-        with closing(connect()) as conn, conn:
-            initialize_grammar(conn)
-            if selected_id:
-                lesson = conn.execute("""
-                    SELECT id, title, body, revision FROM grammar_lessons WHERE id = ?
-                """, (selected_id,)).fetchone()
-            elif not editing:
-                lessons = conn.execute("""
-                    SELECT id, title FROM grammar_lessons
-                    ORDER BY updated_at DESC, rowid DESC
-                """).fetchall()
-    except sqlite3.Error:
-        st.error("문법 자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.")
+        if cloud:
+            cloud.put("grammar", STARTER_ID, {"id": STARTER_ID, "title": STARTER_TITLE,
+                      "body": STARTER_FILE.read_text(encoding="utf-8"), "revision": 1}, ignore_duplicates=True)
+            lesson = cloud.get("grammar", selected_id) if selected_id else None
+            lessons = cloud.list("grammar", 1000) if not selected_id and not editing else []
+        else:
+            with closing(connect()) as conn, conn:
+                initialize_grammar(conn)
+                lesson = conn.execute("SELECT * FROM grammar_lessons WHERE id=?", (selected_id,)).fetchone() if selected_id else None
+                lessons = conn.execute("SELECT id,title FROM grammar_lessons ORDER BY updated_at DESC,rowid DESC").fetchall() if not selected_id and not editing else []
+    except (sqlite3.Error, RuntimeError):
+        st.error("문법 자료를 불러오지 못했습니다. 저장소 설정과 연결 상태를 확인해 주세요.")
         return
 
     if message := st.session_state.pop("grammar_message", None):
@@ -80,10 +79,10 @@ def render_grammar_page(connect):
         st.markdown(lesson["body"])
         return
 
-    render_grammar_editor(connect, lesson if selected_id else None)
+    render_grammar_editor(connect, lesson if selected_id else None, cloud)
 
 
-def render_grammar_editor(connect, lesson):
+def render_grammar_editor(connect, lesson, cloud=None):
     st.subheader("학습 자료 편집" if lesson else "새 학습 자료")
     st.button("취소", on_click=open_grammar, args=(lesson["id"] if lesson else None,))
     # Keep the revision from the first render so a concurrent edit cannot be overwritten.
@@ -105,20 +104,26 @@ def render_grammar_editor(connect, lesson):
 
     lesson_id = lesson["id"] if lesson else uuid4().hex
     try:
-        with closing(connect()) as conn, conn:
-            if lesson:
-                result = conn.execute("""
-                    UPDATE grammar_lessons SET title = ?, body = ?,
-                        revision = revision + 1, updated_at = CURRENT_TIMESTAMP
-                    WHERE id = ? AND revision = ?
-                """, (title.strip(), body.strip(), lesson_id, st.session_state.grammar_editor_revision))
-                if result.rowcount == 0:
-                    st.warning("다른 화면에서 이 자료를 수정했습니다. 입력한 내용을 복사한 뒤 편집을 다시 열어 주세요.")
-                    return
-            else:
-                conn.execute("INSERT INTO grammar_lessons (id, title, body) VALUES (?, ?, ?)",
-                             (lesson_id, title.strip(), body.strip()))
-    except sqlite3.Error:
+        if cloud:
+            saved = cloud.save_grammar(lesson_id, title.strip(), body.strip(), st.session_state.grammar_editor_revision)
+            if not saved:
+                st.warning("다른 화면에서 이 자료를 수정했습니다. 입력 내용을 복사한 뒤 편집을 다시 열어 주세요.")
+                return
+        else:
+            with closing(connect()) as conn, conn:
+                if lesson:
+                    result = conn.execute("""
+                        UPDATE grammar_lessons SET title = ?, body = ?,
+                            revision = revision + 1, updated_at = CURRENT_TIMESTAMP
+                        WHERE id = ? AND revision = ?
+                    """, (title.strip(), body.strip(), lesson_id, st.session_state.grammar_editor_revision))
+                    if result.rowcount == 0:
+                        st.warning("다른 화면에서 이 자료를 수정했습니다. 입력한 내용을 복사한 뒤 편집을 다시 열어 주세요.")
+                        return
+                else:
+                    conn.execute("INSERT INTO grammar_lessons (id, title, body) VALUES (?, ?, ?)",
+                                 (lesson_id, title.strip(), body.strip()))
+    except (sqlite3.Error, RuntimeError):
         st.error("저장하지 못했습니다. 입력한 내용은 이 화면에서 다시 저장할 수 있습니다.")
         return
 

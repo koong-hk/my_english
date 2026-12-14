@@ -78,10 +78,26 @@ with st.sidebar:
     st.title("🗣️ Natural English Lab")
     st.caption("한국어로 생각하고, 자연스러운 영어로 말하기")
 
+from daily_service import DailyService
+from persistence import CloudStore
 from family_login import require_family_login
 FAMILY_ACCOUNT = require_family_login()
 if FAMILY_ACCOUNT != "father":
     DB_PATH = APP_DIR / f"english_learning_{FAMILY_ACCOUNT}.db"
+
+APP_CONFIG = dict(os.environ)
+try:
+    APP_CONFIG.update(dict(st.secrets))
+except FileNotFoundError:
+    pass
+MODEL_NAME = APP_CONFIG.get("OPENAI_MODEL", MODEL_NAME).strip()
+DAILY_API_LIMIT = max(1, int(APP_CONFIG.get("DAILY_API_LIMIT", DAILY_API_LIMIT)))
+MONTHLY_API_BUDGET_USD = max(0.1, float(APP_CONFIG.get("MONTHLY_API_BUDGET_USD", MONTHLY_API_BUDGET_USD)))
+CLOUD_STORE = None
+if APP_CONFIG.get("SUPABASE_URL") and APP_CONFIG.get("SUPABASE_SECRET_KEY"):
+    CLOUD_STORE = CloudStore(APP_CONFIG, FAMILY_ACCOUNT)
+else:
+    st.warning("클라우드 저장소가 설정되지 않아 기록은 현재 서버에 저장됩니다. 재배포 후 보존하려면 Supabase를 설정해 주세요.")
 
 # ---------------------------------------------------------
 # 데이터베이스
@@ -133,6 +149,9 @@ def make_cache_key(korean_input: str, tone: str) -> str:
 
 
 def get_cached_result(cache_key: str):
+    if CLOUD_STORE:
+        record = CLOUD_STORE.get("study", cache_key)
+        return json.loads(record["result_json"]) if record else None
     with get_connection() as conn:
         row = conn.execute(
             "SELECT result_json FROM study_history WHERE cache_key = ? LIMIT 1",
@@ -144,6 +163,13 @@ def get_cached_result(cache_key: str):
 
 
 def save_study(korean_input: str, result: dict, cache_key: str):
+    if CLOUD_STORE:
+        CLOUD_STORE.put("study", cache_key, {
+            "id": cache_key, "cache_key": cache_key,
+            "created_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "korean_input": korean_input, "result_json": json.dumps(result, ensure_ascii=False),
+        })
+        return
     with get_connection() as conn:
         conn.execute(
             """
@@ -166,6 +192,8 @@ def save_study(korean_input: str, result: dict, cache_key: str):
 
 
 def count_api_calls_today():
+    if CLOUD_STORE:
+        return CLOUD_STORE.service.request("POST", "rpc/english_usage_summary")["calls_today"]
     today = date.today().isoformat()
     with get_connection() as conn:
         row = conn.execute(
@@ -176,6 +204,8 @@ def count_api_calls_today():
 
 
 def monthly_usage():
+    if CLOUD_STORE:
+        return CLOUD_STORE.service.request("POST", "rpc/english_usage_summary")
     month = datetime.now().strftime("%Y-%m")
     with get_connection() as conn:
         row = conn.execute(
@@ -188,7 +218,9 @@ def monthly_usage():
     return dict(row)
 
 
-def start_api_attempt():
+def start_api_attempt(input_text="", max_output_tokens=3500):
+    if CLOUD_STORE:
+        return CLOUD_STORE.service.reserve_api(MODEL_NAME, st.session_state.get("api_job_key"), input_text, max_output_tokens)
     with get_connection() as conn:
         cur = conn.execute(
             "INSERT INTO api_usage (created_at, model, status) VALUES (?, ?, 'pending')",
@@ -200,6 +232,9 @@ def start_api_attempt():
 
 def finish_api_attempt(attempt_id: int, status: str, prompt_tokens=0, completion_tokens=0):
     cost = estimate_cost(MODEL_NAME, prompt_tokens, completion_tokens)
+    if CLOUD_STORE:
+        CLOUD_STORE.service.record_api(attempt_id, status, prompt_tokens, completion_tokens)
+        return cost
     with get_connection() as conn:
         conn.execute(
             "UPDATE api_usage SET status = ?, prompt_tokens = ?, completion_tokens = ?, cost_usd = ? WHERE id = ?",
@@ -210,10 +245,12 @@ def finish_api_attempt(attempt_id: int, status: str, prompt_tokens=0, completion
 
 
 def load_history(limit=100):
+    if CLOUD_STORE:
+        return CLOUD_STORE.list("study", limit)
     with get_connection() as conn:
         rows = conn.execute(
             """
-            SELECT id, created_at, korean_input, result_json
+            SELECT id, created_at, korean_input, result_json, cache_key
             FROM study_history
             ORDER BY id DESC
             LIMIT ?
@@ -224,12 +261,23 @@ def load_history(limit=100):
 
 
 def delete_history(record_id: int):
+    if CLOUD_STORE:
+        CLOUD_STORE.delete("study", record_id)
+        return
     with get_connection() as conn:
         conn.execute("DELETE FROM study_history WHERE id = ?", (record_id,))
         conn.commit()
 
 
 initialize_db()
+if CLOUD_STORE and not st.session_state.get("cloud_migration_complete"):
+    try:
+        with get_connection() as conn:
+            CLOUD_STORE.migrate(conn)
+        st.session_state.cloud_migration_complete = True
+    except Exception:
+        st.error("Supabase SQL Editor에서 migrations/001_persistence_and_usage.sql을 실행한 뒤 새로고침해 주세요.")
+        st.stop()
 
 # ---------------------------------------------------------
 # API 키
@@ -353,10 +401,50 @@ def validate_english_result(data: dict):
     for index, example in enumerate(examples, start=1):
         if not contains_hangul(example.get("korean", "")):
             raise ValueError(f"{index}번 예문의 한국어 해석이 없습니다.")
+    notes = data.get("grammar_notes", [])
+    if not isinstance(notes, list) or not 4 <= len(notes) <= 6 or any(
+        not str(note).strip() or not contains_hangul(note) for note in notes
+    ):
+        raise ValueError("문법 설명은 내용이 있는 한국어 설명 4~6개여야 합니다.")
     return data
 
 
 def generate_english(korean_text: str, tone: str):
+    if not CLOUD_STORE:
+        return _generate_english(korean_text, tone)
+    cache_key = make_cache_key(korean_text, tone)
+    cached = get_cached_result(cache_key)
+    if cached is not None:
+        try:
+            return validate_english_result(normalize_result(cached)), True, 0.0
+        except (ValueError, TypeError, AttributeError):
+            pass
+    key = "translation:" + FAMILY_ACCOUNT + ":" + cache_key
+    jobs = CLOUD_STORE.service.rows("english_jobs", key="eq." + key)
+    if jobs and jobs[0]["status"] == "completed":
+        CLOUD_STORE.service.request("PATCH", "english_jobs", {"status": "failed", "result": None}, {"key": "eq." + key})
+    if not CLOUD_STORE.service.claim(key):
+        raise RuntimeError("같은 문장이 처리 중이거나 이전 요청의 과금 확인이 필요합니다. 잠시 후 다시 확인해 주세요.")
+    st.session_state.api_job_key = key
+    try:
+        jobs = CLOUD_STORE.service.rows("english_jobs", key="eq." + key)
+        checkpoint = jobs[0].get("result") if jobs else None
+        if checkpoint:
+            result = validate_english_result(normalize_result(checkpoint))
+            save_study(korean_text, result, cache_key)
+            outcome = (result, True, 0.0)
+        else:
+            outcome = _generate_english(korean_text, tone)
+        CLOUD_STORE.service.finish(key, "completed")
+        return outcome
+    except Exception:
+        CLOUD_STORE.service.finish(key, "failed")
+        raise
+    finally:
+        st.session_state.pop("api_job_key", None)
+
+
+def _generate_english(korean_text: str, tone: str):
     cache_key = make_cache_key(korean_text, tone)
     cached = get_cached_result(cache_key)
     if cached is not None:
@@ -388,7 +476,7 @@ def generate_english(korean_text: str, tone: str):
         if monthly_usage()["cost"] >= MONTHLY_API_BUDGET_USD:
             raise RuntimeError("재생성 도중 이번 달 설정 예산에 도달했습니다.")
 
-        usage_id = start_api_attempt()
+        usage_id = start_api_attempt(json.dumps(messages, ensure_ascii=False))
         usage_recorded = False
         try:
             response = client.chat.completions.create(
@@ -411,9 +499,7 @@ def generate_english(korean_text: str, tone: str):
                 validate_english_result(result)
             except (json.JSONDecodeError, ValueError, TypeError, AttributeError) as exc:
                 last_validation_error = str(exc)
-                with get_connection() as conn:
-                    conn.execute("UPDATE api_usage SET status = 'invalid_output' WHERE id = ?", (usage_id,))
-                    conn.commit()
+                finish_api_attempt(usage_id, "invalid_output", prompt_tokens, completion_tokens)
                 if attempt_no >= 2:
                     raise RuntimeError(
                         "AI가 3회 연속으로 올바른 영어 결과를 반환하지 않았습니다. "
@@ -432,9 +518,10 @@ def generate_english(korean_text: str, tone: str):
                 })
                 continue
 
-            with get_connection() as conn:
-                conn.execute("UPDATE api_usage SET status = 'success' WHERE id = ?", (usage_id,))
-                conn.commit()
+            finish_api_attempt(usage_id, "success", prompt_tokens, completion_tokens)
+            if CLOUD_STORE:
+                CLOUD_STORE.service.request("PATCH", "english_jobs", {"result": result},
+                                            {"key": "eq." + st.session_state.api_job_key})
             save_study(korean_text, result, cache_key)
             return result, False, total_cost
 
@@ -485,7 +572,7 @@ def load_word_detail(sentence: str, word: str, allow_api=False):
     api_key = get_api_key()
     if not api_key:
         raise ValueError("API 키를 설정해 주세요.")
-    usage_id = start_api_attempt()
+    usage_id = start_api_attempt(sentence + word, 1000)
     usage_recorded = False
     try:
         client = OpenAI(api_key=api_key, max_retries=0, timeout=30)
@@ -518,14 +605,16 @@ def load_word_detail(sentence: str, word: str, allow_api=False):
         with get_connection() as conn:
             conn.execute("INSERT OR REPLACE INTO word_details VALUES (?, ?)",
                          (cache_key, json.dumps(result, ensure_ascii=False)))
-            conn.execute("UPDATE api_usage SET status='success' WHERE id=?", (usage_id,))
+            if not CLOUD_STORE:
+                conn.execute("UPDATE api_usage SET status='success' WHERE id=?", (usage_id,))
         return result
     except Exception:
         if not usage_recorded:
             finish_api_attempt(usage_id, "failed")
         else:
             with get_connection() as conn:
-                conn.execute("UPDATE api_usage SET status='word_detail_failed' WHERE id=?", (usage_id,))
+                if not CLOUD_STORE:
+                    conn.execute("UPDATE api_usage SET status='word_detail_failed' WHERE id=?", (usage_id,))
         raise
 
 
@@ -769,6 +858,7 @@ if page == "문장 학습":
                 "한국어 문장",
                 placeholder="예: 오늘은 너무 피곤해서 집에서 쉬고 싶어.",
                 height=150,
+                max_chars=3000,
             )
         with right_input:
             st.text_area(
@@ -805,6 +895,15 @@ if page == "문장 학습":
         else:
             with st.spinner("자연스러운 영어 표현과 유사 예문을 만들고 있습니다..."):
                 try:
+                    cache_key = make_cache_key(korean_input.strip(), tone)
+                    draft = st.session_state.get("main_english_draft", "")
+                    if CLOUD_STORE:
+                        if draft.strip() or not CLOUD_STORE.get("draft", cache_key):
+                            CLOUD_STORE.put("draft", cache_key, {"korean_input": korean_input.strip(), "draft": draft, "tone": tone})
+                    else:
+                        with get_connection() as conn:
+                            conn.execute("CREATE TABLE IF NOT EXISTS writing_drafts (cache_key TEXT PRIMARY KEY, draft TEXT NOT NULL)")
+                            conn.execute("INSERT INTO writing_drafts VALUES (?, ?) ON CONFLICT(cache_key) DO UPDATE SET draft=excluded.draft", (cache_key, draft))
                     result, from_cache, generation_cost = generate_english(korean_input.strip(), tone)
                     st.session_state.pop("selected_word", None)
                     st.session_state.pop("selected_word_source", None)
@@ -950,7 +1049,7 @@ if page == "문장 학습":
 elif page == "영어 문법":
     from grammar_page import render_grammar_page
 
-    render_grammar_page(get_connection)
+    render_grammar_page(get_connection, CLOUD_STORE)
 
 elif page == "Everyday Expression":
     from daily_page import render_daily_page
@@ -963,6 +1062,11 @@ elif page == "나의 학습장":
     st.title("📚 나의 학습장")
     st.write("저장한 영어 문장과 예문을 다시 확인할 수 있습니다.")
     rows = load_history()
+    if CLOUD_STORE:
+        with st.expander("저장한 영작 답안"):
+            for saved in CLOUD_STORE.list("draft", 100):
+                st.markdown("**" + saved.get("korean_input", "영작 답안") + "**")
+                st.write(saved["draft"])
 
     if not rows:
         st.info("아직 저장된 학습 내용이 없습니다.")
@@ -976,6 +1080,18 @@ elif page == "나의 학습장":
                     st.error("저장된 학습 데이터를 읽을 수 없습니다.")
                     continue
 
+                if CLOUD_STORE:
+                    saved_draft = CLOUD_STORE.get("draft", row.get("cache_key") or row["id"])
+                    if saved_draft:
+                        st.markdown("**내가 작성한 영어**")
+                        st.write(saved_draft["draft"])
+                else:
+                    with get_connection() as conn:
+                        conn.execute("CREATE TABLE IF NOT EXISTS writing_drafts (cache_key TEXT PRIMARY KEY, draft TEXT NOT NULL)")
+                        saved_draft = conn.execute("SELECT draft FROM writing_drafts WHERE cache_key=?", (row["cache_key"],)).fetchone()
+                    if saved_draft:
+                        st.markdown("**내가 작성한 영어**")
+                        st.write(saved_draft["draft"])
                 st.markdown(f"**자연스러운 영어**")
                 st.write(data.get("natural_translation", ""))
                 st.caption(data.get("natural_korean", ""))
