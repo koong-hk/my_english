@@ -627,22 +627,16 @@ def everyday_expression_page():
     year, month_number = map(int, month.split("-"))
     month_rows = [r for r in rows if r["study_date"].startswith(month)]
     dates = {r["study_date"] for r in month_rows}
-    st.markdown(
-        "<style>"
-        ".st-key-compact_legacy_calendar [data-testid='stHorizontalBlock'] {gap: 2px;}"
-        ".st-key-compact_legacy_calendar button {min-height: 26px; padding: 0;}"
-        ".st-key-compact_legacy_calendar button p {font-size: 12px; white-space: nowrap;}"
-        ".st-key-compact_legacy_calendar [data-testid='stExpanderDetails'] {padding: 8px 5px;}"
-        "</style>", unsafe_allow_html=True,
-    )
+    from daily_page import compact_calendar_style
+    compact_calendar_style('compact_legacy_calendar')
     calendar_column, list_column = st.columns([1, 3], gap="small")
     with calendar_column, st.container(key="compact_legacy_calendar"):
         with st.expander("달력 · 접기 / 펼치기", expanded=True):
             marker_styles = "".join(
                 ".st-key-legacy_calendar_day_" + day.replace("-", "_") +
-                ' button p::after {content:"";display:inline-block;width:6px;'
-                'height:6px;border-radius:50%;background:#2563eb;'
-                'margin-left:4px;vertical-align:middle;}'
+                ' button p::after {content:"";display:inline-block;width:5px;'
+                'height:5px;border-radius:50%;background:#2563eb;'
+                'position:absolute;bottom:2px;left:50%;transform:translateX(-50%);}'
                 for day in dates
             )
             st.markdown("<style>" + marker_styles + "</style>", unsafe_allow_html=True)
@@ -1014,3 +1008,4 @@ elif page == "나의 학습장":
 else:
     st.title("사용 안내")
     st.markdown("한국어 문장을 입력하면 자연스러운 영어 회화 표현과 유사 예문 5개를 생성합니다.")
+

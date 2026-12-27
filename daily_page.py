@@ -6,7 +6,41 @@ from datetime import date
 
 import streamlit as st
 
-from daily_service import DailyService, korean_today
+from daily_service import DailyService, feedback_is_korean, korean_today
+
+
+def compact_calendar_style(key):
+    # Streamlit stacks each st.columns child on narrow screens by default.
+    # Override only the inner calendar rows, never other columns or the records table.
+    scope = f'.st-key-{key}'
+    st.markdown(f"""<style>
+        {scope} {{min-width: 0; width: 100%;}}
+        {scope} [data-testid='stHorizontalBlock'] {{
+            display: grid !important;
+            grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+            gap: 2px !important;
+            width: 100%;
+        }}
+        {scope} [data-testid='stHorizontalBlock'] > div {{
+            width: auto !important; min-width: 0 !important; max-width: 100% !important;
+            flex: none !important;
+        }}
+        {scope} button {{min-height: 26px; padding: 0 !important; min-width: 0 !important; position: relative;}}
+        {scope} button p {{font-size: 12px; white-space: nowrap;}}
+        {scope} [data-testid='stExpanderDetails'] {{padding: 8px 5px;}}
+        @media (max-width: 768px) {{
+            [data-testid='stHorizontalBlock']:has(> [data-testid='stColumn'] {scope}),
+            [data-testid='stHorizontalBlock']:has(> [data-testid='column'] {scope}) {{
+                flex-direction: column !important; gap: 12px !important;
+            }}
+            [data-testid='stHorizontalBlock']:has(> [data-testid='stColumn'] {scope}) > div,
+            [data-testid='stHorizontalBlock']:has(> [data-testid='column'] {scope}) > div {{
+                width: 100% !important; min-width: 0 !important; flex: none !important;
+            }}
+            {scope} button {{min-height: 38px;}}
+            {scope} button p {{font-size: 14px;}}
+        }}
+    </style>""", unsafe_allow_html=True)
 
 
 def render_lesson(lesson):
@@ -62,10 +96,27 @@ def feedback_linebreaks(text):
     return '  \n'.join(line.strip() for line in lines if line.strip())
 
 
-def render_feedback(submission):
+def render_feedback(submission, service):
     st.write(submission['draft'])
     feedback = submission.get('feedback')
     if feedback:
+        # Older results are left intact; translate them only on request to avoid
+        # automatically running an API call for every historical entry.
+        cache_key = 'korean_feedback_' + str(submission['id'])
+        if not feedback_is_korean(feedback):
+            localized = st.session_state.get(cache_key)
+            if localized is None:
+                if st.button('기존 피드백 한국어로 보기', key=cache_key + '_button'):
+                    try:
+                        with st.spinner('피드백을 한국어로 번역하고 있습니다…'):
+                            localized = service.localize_feedback(feedback)
+                        st.session_state[cache_key] = localized
+                    except Exception:
+                        st.warning('한국어 번역에 실패했습니다. 다시 시도해 주세요.')
+            if localized is not None:
+                feedback = localized
+            else:
+                st.caption('이전 기록의 원문입니다. 위 버튼으로 한국어 설명을 볼 수 있습니다.')
         st.markdown(feedback_linebreaks(feedback['assessment']))
         st.success(feedback_linebreaks(feedback['corrected']))
         st.markdown(feedback_linebreaks(feedback['explanation']))
@@ -118,22 +169,15 @@ def render_daily_page():
                 break
             offset += len(batch)
         month_rows = build_record_rows(month_rows, month_submissions)
-        st.markdown(
-            "<style>"
-            ".st-key-compact_daily_calendar [data-testid='stHorizontalBlock'] {gap: 2px;}"
-            ".st-key-compact_daily_calendar button {min-height: 26px; padding: 0;}"
-            ".st-key-compact_daily_calendar button p {font-size: 12px; white-space: nowrap;}"
-            ".st-key-compact_daily_calendar [data-testid='stExpanderDetails'] {padding: 8px 5px;}"
-            "</style>", unsafe_allow_html=True,
-        )
+        compact_calendar_style('compact_daily_calendar')
         calendar_column, list_column = st.columns([1, 3], gap='small')
         with calendar_column, st.container(key="compact_daily_calendar"):
             with st.expander('달력 · 접기 / 펼치기', expanded=True):
                 marker_styles = ''.join(
                     '.st-key-calendar_day_' + day.replace('-', '_') +
-                    ' button p::after {content:""; display:inline-block; width:6px;'
-                    'height:6px; border-radius:50%; background:#2563eb;'
-                    'margin-left:4px; vertical-align:middle;}'
+                    ' button p::after {content:""; display:inline-block; width:5px;'
+                    'height:5px; border-radius:50%; background:#2563eb;'
+                    'position:absolute; bottom:2px; left:50%; transform:translateX(-50%);}'
                     for day in learned_dates
                 )
                 st.markdown('<style>' + marker_styles + '</style>', unsafe_allow_html=True)
@@ -195,7 +239,7 @@ def render_daily_page():
                 render_lesson(lesson)
             st.markdown('**내 답변과 피드백**')
             with st.container(border=True):
-                render_feedback(conversation)
+                render_feedback(conversation, service)
         elif selected in dates:
             record = service.rows('english_lessons', study_date='eq.' + selected)[0]
             lesson = record['lesson']
@@ -222,7 +266,7 @@ def render_daily_page():
                 if conversation_lesson(submission):
                     continue
                 with st.container(border=True):
-                    render_feedback(submission)
+                    render_feedback(submission, service)
         if st.button('기록 새로고침'):
             st.rerun()
     except Exception as exc:
@@ -230,3 +274,4 @@ def render_daily_page():
         st.error('연결 또는 처리에 실패했습니다. 설정과 서비스 실행 상태를 확인한 뒤 다시 시도해 주세요.')
         if isinstance(exc, ValueError):
             st.warning(str(exc))
+
