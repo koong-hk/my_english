@@ -17,7 +17,7 @@ from openai import OpenAI, RateLimitError, APIStatusError, APIConnectionError, A
 # ---------------------------------------------------------
 APP_DIR = Path(__file__).resolve().parent
 load_dotenv(dotenv_path=APP_DIR / ".env")
-APP_VERSION = "v5.4 - mobile calendar"
+APP_VERSION = "v5.4.1 - mobile calendar"
 DB_PATH = APP_DIR / "english_learning.db"
 MODEL_NAME = os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip()
 DAILY_API_LIMIT = max(1, int(os.getenv("DAILY_API_LIMIT", "30")))
@@ -934,8 +934,19 @@ elif page == "영어 문법":
     render_grammar_page(get_connection)
 
 elif page == "Everyday Expression":
-    from daily_page import render_daily_page
-    render_daily_page()
+    # Streamlit can keep imported Python modules in memory after a Git update,
+    # even when the entry script has already been refreshed. Reload only a
+    # stale revision, so the updated calendar and Korean feedback are used.
+    import importlib
+    import daily_service
+    if getattr(daily_service, "FEEDBACK_LANGUAGE_REVISION", None) != "ko-1":
+        importlib.invalidate_caches()
+        daily_service = importlib.reload(daily_service)
+    import daily_page
+    if getattr(daily_page, "CALENDAR_UI_REVISION", None) != "5.4.1":
+        importlib.invalidate_caches()
+        daily_page = importlib.reload(daily_page)
+    daily_page.render_daily_page()
 
 elif page == "이전 Everyday 기록":
     everyday_expression_page()

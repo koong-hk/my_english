@@ -10,6 +10,8 @@ import requests
 from openai import OpenAI
 from pydantic import BaseModel, Field
 
+FEEDBACK_LANGUAGE_REVISION = "ko-1"
+
 
 class Example(BaseModel):
     english: str
@@ -196,4 +198,3 @@ class DailyService:
 if __name__ == '__main__':
     result = DailyService().generate()
     print('Daily lesson ready.' if result else 'Daily lesson already processing. Check job status.')
-

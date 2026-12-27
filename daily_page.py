@@ -10,6 +10,8 @@ from daily_service import DailyService, feedback_is_korean, korean_today
 
 from study_calendar import render_month_calendar
 
+CALENDAR_UI_REVISION = "5.4.1"
+
 
 def render_lesson(lesson):
     st.markdown('**자연스러운 구어체**')
