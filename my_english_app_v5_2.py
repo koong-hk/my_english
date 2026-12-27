@@ -17,7 +17,7 @@ from openai import OpenAI, RateLimitError, APIStatusError, APIConnectionError, A
 # ---------------------------------------------------------
 APP_DIR = Path(__file__).resolve().parent
 load_dotenv(dotenv_path=APP_DIR / ".env")
-APP_VERSION = "v5.3 - writing practice"
+APP_VERSION = "v5.4 - mobile calendar"
 DB_PATH = APP_DIR / "english_learning.db"
 MODEL_NAME = os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip()
 DAILY_API_LIMIT = max(1, int(os.getenv("DAILY_API_LIMIT", "30")))
@@ -601,7 +601,6 @@ def render_word_detail(result: dict):
 
 # 날짜별 표현은 기존 학습 데이터와 같은 DB에 독립적으로 저장합니다.
 def everyday_expression_page():
-    import calendar
     from zoneinfo import ZoneInfo
 
     today = datetime.now(ZoneInfo("Asia/Seoul")).date()
@@ -627,32 +626,19 @@ def everyday_expression_page():
     year, month_number = map(int, month.split("-"))
     month_rows = [r for r in rows if r["study_date"].startswith(month)]
     dates = {r["study_date"] for r in month_rows}
-    from daily_page import compact_calendar_style
-    compact_calendar_style('compact_legacy_calendar')
+    from study_calendar import render_month_calendar
     calendar_column, list_column = st.columns([1, 3], gap="small")
-    with calendar_column, st.container(key="compact_legacy_calendar"):
+    with calendar_column:
         with st.expander("달력 · 접기 / 펼치기", expanded=True):
-            marker_styles = "".join(
-                ".st-key-legacy_calendar_day_" + day.replace("-", "_") +
-                ' button p::after {content:"";display:inline-block;width:5px;'
-                'height:5px;border-radius:50%;background:#2563eb;'
-                'position:absolute;bottom:2px;left:50%;transform:translateX(-50%);}'
-                for day in dates
+            current = st.session_state.get("everyday_selected", "")
+            if not current.startswith(month):
+                current = month_rows[0]["study_date"] if month_rows else ""
+            picked = render_month_calendar(
+                year, month_number, dates, current, f"legacy_calendar_{FAMILY_ACCOUNT}_{month}"
             )
-            st.markdown("<style>" + marker_styles + "</style>", unsafe_allow_html=True)
-            for col, name in zip(st.columns(7, gap="small"), ["월", "화", "수", "목", "금", "토", "일"]):
-                col.markdown(
-                    f"<div style='text-align:center; font-weight:700;'>{name}</div>",
-                    unsafe_allow_html=True,
-                )
-            for week in calendar.monthcalendar(year, month_number):
-                for col, day in zip(st.columns(7, gap="small"), week):
-                    if day:
-                        iso = date(year, month_number, day).isoformat()
-                        with col:
-                            with st.container(key="legacy_calendar_day_" + iso.replace("-", "_")):
-                                if st.button(str(day), key=f"calendar_{iso}", use_container_width=True):
-                                    st.session_state.everyday_selected = iso
+            if picked:
+                st.session_state.everyday_selected = picked
+                st.rerun()
             st.markdown(
                 '<span style="display:inline-block;width:6px;height:6px;'
                 'border-radius:50%;background:#2563eb;margin-right:6px"></span>'
@@ -678,6 +664,7 @@ def everyday_expression_page():
                 st.session_state[selection_key] = chosen
                 if chosen and chosen[0] < len(month_rows):
                     st.session_state.everyday_selected = month_rows[chosen[0]]["study_date"]
+                    st.rerun()
         else:
             st.info("이달에 저장된 학습 기록이 없습니다.")
     selected = st.session_state.get("everyday_selected", "")
@@ -1008,4 +995,5 @@ elif page == "나의 학습장":
 else:
     st.title("사용 안내")
     st.markdown("한국어 문장을 입력하면 자연스러운 영어 회화 표현과 유사 예문 5개를 생성합니다.")
+
 

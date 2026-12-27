@@ -1,4 +1,3 @@
-import calendar
 import html
 import os
 import re
@@ -9,38 +8,7 @@ import streamlit as st
 from daily_service import DailyService, feedback_is_korean, korean_today
 
 
-def compact_calendar_style(key):
-    # Streamlit stacks each st.columns child on narrow screens by default.
-    # Override only the inner calendar rows, never other columns or the records table.
-    scope = f'.st-key-{key}'
-    st.markdown(f"""<style>
-        {scope} {{min-width: 0; width: 100%;}}
-        {scope} [data-testid='stHorizontalBlock'] {{
-            display: grid !important;
-            grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
-            gap: 2px !important;
-            width: 100%;
-        }}
-        {scope} [data-testid='stHorizontalBlock'] > div {{
-            width: auto !important; min-width: 0 !important; max-width: 100% !important;
-            flex: none !important;
-        }}
-        {scope} button {{min-height: 26px; padding: 0 !important; min-width: 0 !important; position: relative;}}
-        {scope} button p {{font-size: 12px; white-space: nowrap;}}
-        {scope} [data-testid='stExpanderDetails'] {{padding: 8px 5px;}}
-        @media (max-width: 768px) {{
-            [data-testid='stHorizontalBlock']:has(> [data-testid='stColumn'] {scope}),
-            [data-testid='stHorizontalBlock']:has(> [data-testid='column'] {scope}) {{
-                flex-direction: column !important; gap: 12px !important;
-            }}
-            [data-testid='stHorizontalBlock']:has(> [data-testid='stColumn'] {scope}) > div,
-            [data-testid='stHorizontalBlock']:has(> [data-testid='column'] {scope}) > div {{
-                width: 100% !important; min-width: 0 !important; flex: none !important;
-            }}
-            {scope} button {{min-height: 38px;}}
-            {scope} button p {{font-size: 14px;}}
-        }}
-    </style>""", unsafe_allow_html=True)
+from study_calendar import render_month_calendar
 
 
 def render_lesson(lesson):
@@ -169,33 +137,19 @@ def render_daily_page():
                 break
             offset += len(batch)
         month_rows = build_record_rows(month_rows, month_submissions)
-        compact_calendar_style('compact_daily_calendar')
         calendar_column, list_column = st.columns([1, 3], gap='small')
-        with calendar_column, st.container(key="compact_daily_calendar"):
+        with calendar_column:
             with st.expander('달력 · 접기 / 펼치기', expanded=True):
-                marker_styles = ''.join(
-                    '.st-key-calendar_day_' + day.replace('-', '_') +
-                    ' button p::after {content:""; display:inline-block; width:5px;'
-                    'height:5px; border-radius:50%; background:#2563eb;'
-                    'position:absolute; bottom:2px; left:50%; transform:translateX(-50%);}'
-                    for day in learned_dates
+                current = st.session_state.get('cloud_selected', '')
+                if not current.startswith(month):
+                    current = month_rows[0]['study_date'] if month_rows else ''
+                picked = render_month_calendar(
+                    year, number, learned_dates, current, f'cloud_calendar_{profile}_{month}'
                 )
-                st.markdown('<style>' + marker_styles + '</style>', unsafe_allow_html=True)
-                for col, name in zip(st.columns(7, gap='small'), ['월', '화', '수', '목', '금', '토', '일']):
-                    col.markdown(
-                        f'<div style="text-align:center;font-weight:700;">{name}</div>',
-                        unsafe_allow_html=True,
-                    )
-                for week in calendar.monthcalendar(year, number):
-                    for col, day in zip(st.columns(7, gap='small'), week):
-                        if day:
-                            iso = date(year, number, day).isoformat()
-                            with col:
-                                with st.container(key='calendar_day_' + iso.replace('-', '_')):
-                                    if st.button(str(day), key='cloud_' + iso,
-                                                 use_container_width=True):
-                                        st.session_state.cloud_selected = iso
-                                        st.session_state.cloud_conversation_id = ""
+                if picked:
+                    st.session_state.cloud_selected = picked
+                    st.session_state.cloud_conversation_id = ""
+                    st.rerun()
                 st.markdown(
                     '<span style="display:inline-block;width:6px;height:6px;'
                     'border-radius:50%;background:#2563eb;margin-right:6px"></span>'
@@ -222,6 +176,7 @@ def render_daily_page():
                     if chosen and chosen[0] < len(month_rows):
                         st.session_state.cloud_selected = month_rows[chosen[0]]['study_date']
                         st.session_state.cloud_conversation_id = month_rows[chosen[0]]['conversation_id']
+                        st.rerun()
             if not month_rows:
                 st.info('이달에 생성된 문제가 없습니다. GitHub Actions 실행 상태를 확인해 주세요.')
         selected = st.session_state.get('cloud_selected', '')
@@ -274,4 +229,5 @@ def render_daily_page():
         st.error('연결 또는 처리에 실패했습니다. 설정과 서비스 실행 상태를 확인한 뒤 다시 시도해 주세요.')
         if isinstance(exc, ValueError):
             st.warning(str(exc))
+
 

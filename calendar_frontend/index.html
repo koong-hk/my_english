@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{color-scheme:light dark;--text:#31333f;--line:rgba(49,51,63,.22);--bg:transparent;--active:#2563eb;--hover:rgba(37,99,235,.08)}
+  *{box-sizing:border-box}
+  html,body{width:100%;margin:0;padding:0;overflow:hidden}
+  body{font:14px system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:transparent}
+  #calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:100%;padding:2px}
+  .weekday{min-width:0;text-align:center;font-size:13px;font-weight:650;padding:3px 0}
+  .weekday:nth-child(6){color:#2563eb}
+  .weekday:nth-child(7){color:#dc2626}
+  .blank{min-width:0}
+  button{font:inherit;position:relative;min-width:0;width:100%;height:36px;margin:0;padding:0 0 2px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);cursor:pointer;touch-action:manipulation}
+  button:hover{background:var(--hover)}
+  button:focus-visible{outline:2px solid var(--active);outline-offset:-2px}
+  button[aria-pressed="true"]{border-color:var(--active);background:var(--hover);color:var(--active);font-weight:700}
+  .dot{position:absolute;width:5px;height:5px;border-radius:50%;background:#2563eb;bottom:3px;left:50%;transform:translateX(-50%)}
+  @media(max-width:480px){#calendar{gap:3px}button{height:39px}.weekday{font-size:13px}}
+  @media(max-width:220px){#calendar{gap:2px}button{height:28px;font-size:12px;border-radius:4px}.weekday{font-size:11px}.dot{width:4px;height:4px;bottom:2px}}
+</style>
+</head>
+<body>
+<div id="calendar" role="group" aria-label="월간 학습 달력"></div>
+<script>
+(() => {
+  const grid=document.getElementById("calendar");
+  const weekdays=["월","화","수","목","금","토","일"];
+  let parentOrigin="*", sequence=0, lastHeight=-1;
+  const sessionToken=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
+  function send(type, data={}) {
+    window.parent.postMessage({isStreamlitMessage:true,type,...data},parentOrigin);
+  }
+  function fit() {
+    const height=Math.ceil(grid.getBoundingClientRect().height);
+    if(height!==lastHeight && height>0) {
+      lastHeight=height;
+      send("streamlit:setFrameHeight",{height});
+    }
+  }
+  function render(args, disabled, theme) {
+    if(theme) {
+      document.documentElement.style.setProperty("--text",theme.textColor||"#31333f");
+      document.documentElement.style.setProperty("--line",theme.base==="dark"?"rgba(255,255,255,.3)":"rgba(49,51,63,.22)");
+    }
+    const marked=new Set(args.marked||[]);
+    const active=args.selected||"";
+    const elements=[];
+    weekdays.forEach(day=>{
+      const node=document.createElement("div");node.className="weekday";node.textContent=day;elements.push(node);
+    });
+    for(const week of args.weeks||[]) {
+      for(const iso of week) {
+        if(!iso) {
+          const blank=document.createElement("div");blank.className="blank";blank.setAttribute("aria-hidden","true");elements.push(blank);continue;
+        }
+        const btn=document.createElement("button");
+        btn.type="button";
+        btn.disabled=!!disabled;
+        btn.textContent=String(Number(iso.slice(-2)));
+        btn.setAttribute("aria-label",iso+(marked.has(iso)?" · 학습 기록 있음":""));
+        btn.setAttribute("aria-pressed",String(iso===active));
+        if(marked.has(iso)) {
+          const dot=document.createElement("span");dot.className="dot";dot.setAttribute("aria-hidden","true");btn.append(dot);
+        }
+        btn.addEventListener("click",()=>{
+          grid.querySelectorAll("button").forEach(el=>el.setAttribute("aria-pressed",String(el===btn)));
+          send("streamlit:setComponentValue",{value:{date:iso,token:sessionToken+"-"+(++sequence)},dataType:"json"});
+        });
+        elements.push(btn);
+      }
+    }
+    grid.replaceChildren(...elements);
+    requestAnimationFrame(fit);
+  }
+  window.addEventListener("message",event=>{
+    if(event.source!==window.parent || event.data?.type!=="streamlit:render")return;
+    if(event.origin && event.origin!=="null") parentOrigin=event.origin;
+    render(event.data.args||{},event.data.disabled,event.data.theme);
+  });
+  if(typeof ResizeObserver!=="undefined")new ResizeObserver(fit).observe(grid);
+  else window.addEventListener("resize",fit);
+  send("streamlit:componentReady",{apiVersion:1});
+})();
+</script>
+</body>
+</html>
