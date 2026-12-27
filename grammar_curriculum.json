@@ -1,0 +1,200 @@
+{
+  "categories": [
+    "문장 구조",
+    "시제",
+    "조동사",
+    "준동사",
+    "절과 접속",
+    "전치사와 수식어",
+    "응용 문법",
+    "실전 회화 표현"
+  ],
+  "lessons": [
+    {
+      "id": "sentence-pattern",
+      "category": "문장 구조",
+      "title": "문장의 5형식과 기본 어순",
+      "body": "**기본 형태:** `S(주어) + V(동사) + (O 목적어 / C 보어)`\n\n영어는 어순이 문법적 관계를 결정합니다. 보어는 주어나 목적어의 상태·정체를 설명하고, 목적어는 행동의 대상을 나타냅니다. 시간·장소의 부사어는 형식의 핵심 성분과 구별합니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **1·2형식** | S + V / S + V + C |\n| **3·4형식** | S + V + O / S + V + IO + DO |\n| **5형식** | S + V + O + C |\n\n### 용법별 예문\n\n**1·2형식** — S + V / S + V + C\n\n- The train arrived. / She looks tired.  \n  기차가 도착했다. / 그녀는 피곤해 보인다.\n\n**3·4형식** — S + V + O / S + V + IO + DO\n\n- He fixed the door. / She sent me a file.  \n  그가 문을 고쳤다. / 그녀가 내게 파일을 보냈다.\n\n**5형식** — S + V + O + C\n\n- The news made me happy.  \n  그 소식이 나를 기쁘게 했다.\n\n### 자주 하는 실수와 교정\n\n- I explained him the problem. → I explained the problem to him. (explain은 일반적으로 사람을 간접목적어로 바로 쓰지 않습니다.)\n\n### 영작 연습\n\n1. 그 아이는 자고 있어.\n2. 그녀는 내게 이메일을 보냈어.\n3. 그 소식이 우리를 긴장하게 했어.\n\n**예시 답안**\n\n1. The child is sleeping.\n2. She sent me an email.\n3. The news made us nervous.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "questions-negation",
+      "category": "문장 구조",
+      "title": "부정문과 의문문",
+      "body": "**기본 형태:** `be/조동사 + S …? / do, does, did + S + 동사원형 …?`\n\nbe동사와 조동사는 주어 앞에 이동하고, 일반동사는 do 계열을 사용합니다. 부정어 not은 be·조동사 뒤에 둡니다. 주어를 묻는 의문문은 보통 do를 넣지 않습니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **be** | Are you ready? / I'm not ready. |\n| **일반동사** | do/does/did + 원형 |\n| **주어 의문문** | Who + 동사 |\n\n### 용법별 예문\n\n**be** — Are you ready? / I'm not ready.\n\n- Are you ready? I’m not ready yet.  \n  준비됐어? 아직 준비 안 됐어.\n\n**일반동사** — do/does/did + 원형\n\n- Did she call you? She didn't call me.  \n  그녀가 전화했어? 내게 전화하지 않았어.\n\n**주어 의문문** — Who + 동사\n\n- Who broke the window?  \n  누가 창문을 깼어?\n\n### 자주 하는 실수와 교정\n\n- Did you went there? → Did you go there? (과거시제는 did가 담당합니다.)\n\n### 영작 연습\n\n1. 너 오늘 시간이 있어?\n2. 그는 아직 도착하지 않았어.\n3. 누가 이 보고서를 작성했어?\n\n**예시 답안**\n\n1. Do you have time today?\n2. He hasn't arrived yet.\n3. Who wrote this report?\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "nouns-articles",
+      "category": "문장 구조",
+      "title": "명사·관사 a/an/the",
+      "body": "**기본 형태:** `a/an + 단수 가산명사 / the + 특정 대상 / 무관사 + 일반적 복수·불가산명사`\n\na/an은 처음 소개하는 단수 가산명사에, the는 상대가 식별 가능한 대상에 사용합니다. water, information, advice 같은 불가산명사는 일반 의미에서 a/an을 붙이지 않습니다. a/an은 철자가 아닌 첫소리로 정합니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **a/an** | 처음 등장, 하나 |\n| **the** | 이미 알려진 대상 |\n| **무관사** | 일반적 개념 |\n\n### 용법별 예문\n\n**a/an** — 처음 등장, 하나\n\n- I bought a book. It was an interesting book.  \n  책 한 권을 샀어. 재미있는 책이었어.\n\n**the** — 이미 알려진 대상\n\n- Could you close the door?  \n  그 문을 닫아 줄래?\n\n**무관사** — 일반적 개념\n\n- I need some information. Dogs are social animals.  \n  정보가 좀 필요해. 개는 사회적인 동물이야.\n\n### 자주 하는 실수와 교정\n\n- an advice → some advice / a piece of advice (advice는 불가산명사입니다.)\n\n### 영작 연습\n\n1. 사과 하나 먹고 싶어.\n2. 책상 위의 열쇠를 가져와 줄래?\n3. 정보가 좀 더 필요해.\n\n**예시 답안**\n\n1. I want to eat an apple.\n2. Could you bring me the keys on the desk?\n3. I need some more information.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "pronouns-determiners",
+      "category": "문장 구조",
+      "title": "대명사와 한정사",
+      "body": "**기본 형태:** `I/me/my/mine/myself · some/any · each/every · other/another`\n\n대명사는 반복되는 명사를 대신합니다. 일반적으로 some은 긍정문, any는 부정·의문문에 쓰지만 권유나 요청에는 some도 자연스럽습니다. each/every 뒤에는 단수명사를 씁니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **소유·재귀** | my + 명사 / mine / myself |\n| **some / any** | some 요청 / any 질문 |\n| **another / other** | another + 단수 / other + 복수 등 |\n\n### 용법별 예문\n\n**소유·재귀** — my + 명사 / mine / myself\n\n- This is my bag. That one is mine. I did it myself.  \n  이건 내 가방이야. 저것도 내 거야. 내가 직접 했어.\n\n**some / any** — some 요청 / any 질문\n\n- Would you like some coffee? Do you have any questions?  \n  커피 좀 마실래? 질문 있어?\n\n**another / other** — another + 단수 / other + 복수 등\n\n- Could I have another cup? The other two are mine.  \n  한 잔 더 주실래요? 나머지 두 개는 내 거예요.\n\n### 자주 하는 실수와 교정\n\n- Every students are here. → Every student is here. (every 뒤는 단수입니다.)\n\n### 영작 연습\n\n1. 내가 직접 고쳤어.\n2. 다른 방법이 있을까?\n3. 질문이 있으면 알려 줘.\n\n**예시 답안**\n\n1. I fixed it myself.\n2. Is there another way?\n3. Let me know if you have any questions.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "present-past",
+      "category": "시제",
+      "title": "현재시제와 과거시제",
+      "body": "**기본 형태:** `S + V(s/es) / S + 과거형`\n\n현재시제는 습관·일반 사실·현재 상태를, 과거시제는 과거에 끝난 사건을 표현합니다. 3인칭 단수 현재는 원칙적으로 동사에 -s/-es가 붙습니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **현재** | 습관·사실 |\n| **과거** | 끝난 과거 |\n| **상태** | 현재 상태 vs 과거 상태 |\n\n### 용법별 예문\n\n**현재** — 습관·사실\n\n- I go to work by train. She works from home.  \n  나는 기차로 출근해. 그녀는 재택근무해.\n\n**과거** — 끝난 과거\n\n- I met him yesterday.  \n  어제 그를 만났어.\n\n**상태** — 현재 상태 vs 과거 상태\n\n- I know the answer now. I knew him in college.  \n  이제 답을 알아. 대학 때 그를 알았어.\n\n### 자주 하는 실수와 교정\n\n- She go to school every day. → She goes to school every day.\n\n### 영작 연습\n\n1. 나는 매일 아침 커피를 마셔.\n2. 어제 보고서를 보냈어.\n3. 그는 보통 7시에 일어나.\n\n**예시 답안**\n\n1. I drink coffee every morning.\n2. I sent the report yesterday.\n3. He usually gets up at seven.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "progressive",
+      "category": "시제",
+      "title": "현재·과거 진행형",
+      "body": "**기본 형태:** `be + V-ing / was, were + V-ing`\n\n진행형은 특정 시점에 진행 중인 동작이나 일시적인 상황을 나타냅니다. 현재 진행형은 확정된 가까운 미래 일정에도 쓰입니다. know, own 등 상태동사는 보통 진행형을 쓰지 않습니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **현재 진행** | 지금·일시적 상황 |\n| **과거 진행** | 과거의 특정 순간 |\n| **확정된 일정** | 현재 진행형 + 미래 표현 |\n\n### 용법별 예문\n\n**현재 진행** — 지금·일시적 상황\n\n- I'm working on a new project.  \n  새 프로젝트를 진행하고 있어.\n\n**과거 진행** — 과거의 특정 순간\n\n- I was driving when you called.  \n  네가 전화했을 때 운전 중이었어.\n\n**확정된 일정** — 현재 진행형 + 미래 표현\n\n- We're meeting our client tomorrow.  \n  내일 거래처 사람을 만나기로 했어.\n\n### 자주 하는 실수와 교정\n\n- I am knowing the answer. → I know the answer. (보통 know는 상태동사입니다.)\n\n### 영작 연습\n\n1. 지금 저녁을 준비하고 있어.\n2. 네가 왔을 때 나는 책을 읽고 있었어.\n3. 내일 친구와 점심 먹기로 했어.\n\n**예시 답안**\n\n1. I'm making dinner now.\n2. I was reading when you came.\n3. I'm having lunch with a friend tomorrow.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "perfect",
+      "category": "시제",
+      "title": "현재완료·과거완료·완료진행",
+      "body": "**기본 형태:** `have/has + p.p. / had + p.p. / have been + V-ing`\n\n현재완료는 과거와 현재의 연결(경험, 결과, 지속)을 나타냅니다. 끝난 과거 시점(yesterday)에는 보통 과거시제를 씁니다. 과거완료는 과거 기준점보다 앞선 일을 나타냅니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **현재완료** | 경험·결과 |\n| **완료진행** | 지속 중인 동작 |\n| **과거완료** | 과거보다 앞선 과거 |\n\n### 용법별 예문\n\n**현재완료** — 경험·결과\n\n- I've been to Sydney twice. I've lost my keys.  \n  시드니에 두 번 가 봤어. 열쇠를 잃어버렸어(지금도 없어).\n\n**완료진행** — 지속 중인 동작\n\n- I've been studying English for three years.  \n  3년 동안 영어를 공부해 오고 있어.\n\n**과거완료** — 과거보다 앞선 과거\n\n- The train had left when we arrived.  \n  우리가 도착했을 때 기차는 이미 떠난 뒤였어.\n\n### 자주 하는 실수와 교정\n\n- I have met him yesterday. → I met him yesterday. (끝난 과거 시점)\n\n### 영작 연습\n\n1. 이 영화 전에 본 적 있어.\n2. 두 시간 동안 기다리고 있어.\n3. 도착하기 전에 회의가 끝났어.\n\n**예시 답안**\n\n1. I've seen this movie before.\n2. I've been waiting for two hours.\n3. The meeting had ended before I arrived.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "future",
+      "category": "시제",
+      "title": "미래 표현 will / be going to",
+      "body": "**기본 형태:** `will + V / be going to + V / be + V-ing`\n\nwill은 즉석 결정, 약속, 예측 등에 쓰고 be going to는 이미 정한 계획이나 현재 단서에 근거한 예측에 자주 씁니다. 확정된 개인 일정은 현재진행형으로 표현할 수 있습니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **will** | 즉석 결정·약속 |\n| **going to** | 계획·근거 있는 예측 |\n| **현재진행** | 확정된 일정 |\n\n### 용법별 예문\n\n**will** — 즉석 결정·약속\n\n- I'll take care of it.  \n  내가 처리할게.\n\n**going to** — 계획·근거 있는 예측\n\n- I'm going to study tonight. Look at those clouds. It's going to rain.  \n  오늘 밤 공부할 거야. 저 구름을 봐. 비가 오겠어.\n\n**현재진행** — 확정된 일정\n\n- I'm flying to Busan on Friday.  \n  금요일에 부산행 비행기를 탈 예정이야.\n\n### 자주 하는 실수와 교정\n\n- I'll call you when I will arrive. → I'll call you when I arrive. (시간 부사절은 현재시제가 일반적)\n\n### 영작 연습\n\n1. 내가 전화할게.\n2. 이번 주말에 책을 읽을 계획이야.\n3. 집에 도착하면 문자할게.\n\n**예시 답안**\n\n1. I'll call you.\n2. I'm going to read a book this weekend.\n3. I'll text you when I get home.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "modal-ability",
+      "category": "조동사",
+      "title": "can / could / may · 능력·허락·요청",
+      "body": "**기본 형태:** `조동사 + 동사원형`\n\ncan은 현재의 능력·허락, could는 과거의 일반적 능력 또는 정중한 요청·가능성을 나타냅니다. may는 격식 있는 허락이나 가능성을 나타냅니다. 특정 과거 상황에서 실제로 성공했다면 managed to 또는 was able to가 자연스러울 때가 많습니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **can** | 능력·가능 |\n| **could** | 과거 일반 능력·정중 요청 |\n| **may** | 격식 허락·가능성 |\n\n### 용법별 예문\n\n**can** — 능력·가능\n\n- I can speak English. Can I sit here?  \n  영어를 할 수 있어. 여기 앉아도 돼?\n\n**could** — 과거 일반 능력·정중 요청\n\n- I could swim at six. Could you help me?  \n  여섯 살 때 수영할 수 있었어. 도와주시겠어요?\n\n**may** — 격식 허락·가능성\n\n- May I come in? It may rain later.  \n  들어가도 될까요? 나중에 비가 올지도 몰라.\n\n### 자주 하는 실수와 교정\n\n- He can speaks English. → He can speak English. (조동사 뒤는 원형)\n\n### 영작 연습\n\n1. 창문 좀 열어 주시겠어요?\n2. 여기 주차해도 될까요?\n3. 나는 어렸을 때 수영할 수 있었어.\n\n**예시 답안**\n\n1. Could you open the window?\n2. May I park here?\n3. I could swim when I was a child.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "modal-obligation",
+      "category": "조동사",
+      "title": "must / have to / should · 의무와 조언",
+      "body": "**기본 형태:** `must/should + V / have to + V`\n\nmust는 강한 의무·화자의 판단, have to는 필요와 규칙을 전달할 때 널리 쓰입니다. should는 조언·기대입니다. mustn't는 금지이고 don't have to는 필요가 없다는 뜻이므로 서로 다릅니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **must / have to** | 강한 의무·필요 |\n| **should** | 조언·기대 |\n| **mustn't / don't have to** | 금지 / 불필요 |\n\n### 용법별 예문\n\n**must / have to** — 강한 의무·필요\n\n- You must wear a seat belt. I have to finish this today.  \n  안전벨트를 꼭 매야 해. 이걸 오늘 끝내야 해.\n\n**should** — 조언·기대\n\n- You should get some rest.  \n  좀 쉬는 게 좋겠어.\n\n**mustn't / don't have to** — 금지 / 불필요\n\n- You mustn't touch it. You don't have to come early.  \n  만지면 안 돼. 일찍 올 필요는 없어.\n\n### 자주 하는 실수와 교정\n\n- You mustn't come early.는 '일찍 오면 안 된다'입니다. 필요 없다는 뜻은 You don't have to come early.\n\n### 영작 연습\n\n1. 오늘까지 제출해야 해.\n2. 좀 쉬는 게 좋겠어.\n3. 이건 가져올 필요 없어.\n\n**예시 답안**\n\n1. I have to submit it by today.\n2. You should take a break.\n3. You don't have to bring this.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "modal-probability",
+      "category": "조동사",
+      "title": "must / may / might / can't · 추측",
+      "body": "**기본 형태:** `조동사 + V / 조동사 + be + 형용사·명사·V-ing`\n\n현재 상황에 대한 단서 기반 확신은 must, 가능성은 may/might/could, 불가능하다는 판단은 can't로 표현합니다. may와 might의 가능성 차이는 문맥에 따라 달라지므로 고정된 확률로 암기하지 않습니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **must** | 강한 추측 |\n| **may / might / could** | 가능성 |\n| **can't** | 강한 부정 추측 |\n\n### 용법별 예문\n\n**must** — 강한 추측\n\n- You must be exhausted after the trip.  \n  여행하고 나서 정말 피곤하겠네.\n\n**may / might / could** — 가능성\n\n- She might be stuck in traffic.  \n  그녀가 교통 체증에 갇혀 있을지도 몰라.\n\n**can't** — 강한 부정 추측\n\n- That can't be true.  \n  그게 사실일 리 없어.\n\n### 자주 하는 실수와 교정\n\n- He must to be tired. → He must be tired. (must 뒤 to를 붙이지 않음)\n\n### 영작 연습\n\n1. 그가 집에 있을지도 몰라.\n2. 정말 배고프겠구나.\n3. 그것이 사실일 리 없어.\n\n**예시 답안**\n\n1. He might be at home.\n2. You must be hungry.\n3. That can't be true.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "modal-will-would",
+      "category": "조동사",
+      "title": "will / would · 의지·정중함·과거 습관",
+      "body": "**기본 형태:** `will / would + V`\n\nwill은 의지·약속·예측, would는 정중한 부탁·희망·가정·과거 반복행동에 쓰입니다. would like는 want보다 정중합니다. 과거 상태를 나타내는 습관은 used to가 적합합니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **will** | 의지와 약속 |\n| **would like / would you** | 정중한 희망·요청 |\n| **would / used to** | 과거 반복 / 과거 상태 |\n\n### 용법별 예문\n\n**will** — 의지와 약속\n\n- I'll get back to you tomorrow.  \n  내일 다시 연락할게.\n\n**would like / would you** — 정중한 희망·요청\n\n- I'd like a coffee. Would you mind closing the door?  \n  커피 한 잔 주세요. 문을 닫아 주시겠어요?\n\n**would / used to** — 과거 반복 / 과거 상태\n\n- We would play outside every day. I used to live here.  \n  우리는 매일 밖에서 놀곤 했어. 난 예전에 여기 살았어.\n\n### 자주 하는 실수와 교정\n\n- Would you mind to open the door? → Would you mind opening the door? (mind 뒤 동명사)\n\n### 영작 연습\n\n1. 예약하고 싶습니다.\n2. 잠깐 기다려 주실래요?\n3. 예전에는 여기 살았어.\n\n**예시 답안**\n\n1. I'd like to make a reservation.\n2. Would you wait a moment, please?\n3. I used to live here.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "modal-perfect",
+      "category": "조동사",
+      "title": "조동사 must / should / could + have p.p.",
+      "file": "grammar_modal_perfect.md"
+    },
+    {
+      "id": "infinitive",
+      "category": "준동사",
+      "title": "to 부정사 · 명사·형용사·부사 용법",
+      "body": "**기본 형태:** `to + 동사원형`\n\nto 부정사는 명사처럼 주어·목적어·보어가 되거나, 명사를 꾸미거나, 목적·이유를 나타낼 수 있습니다. 부정은 not to + V입니다. 계획·희망을 나타내는 want, hope, decide 뒤에 자주 옵니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **명사적** | 목적어·보어 |\n| **형용사적** | 명사 수식 |\n| **부사적** | 행동의 목적 |\n\n### 용법별 예문\n\n**명사적** — 목적어·보어\n\n- I want to learn English. My goal is to improve my speaking.  \n  영어를 배우고 싶어. 목표는 말하기를 향상시키는 거야.\n\n**형용사적** — 명사 수식\n\n- I need something to eat.  \n  먹을 게 필요해.\n\n**부사적** — 행동의 목적\n\n- I went out to buy milk.  \n  우유를 사려고 밖에 나갔어.\n\n### 자주 하는 실수와 교정\n\n- I want learn English. → I want to learn English.\n\n### 영작 연습\n\n1. 영어를 더 잘하고 싶어.\n2. 읽을 책이 필요해.\n3. 커피를 사러 나갔어.\n\n**예시 답안**\n\n1. I want to get better at English.\n2. I need a book to read.\n3. I went out to buy coffee.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "gerund",
+      "category": "준동사",
+      "title": "동명사와 to 부정사 비교",
+      "body": "**기본 형태:** `V-ing (명사 역할) / to + V`\n\nenjoy, avoid, finish, consider는 뒤에 동명사를 쓰며 want, decide, hope는 to 부정사를 씁니다. remember, stop, try는 두 형태 모두 가능하지만 의미가 달라집니다. 전치사 뒤에 동작을 넣을 때는 일반적으로 동명사를 사용합니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **enjoy / avoid** | V-ing |\n| **remember** | 기억 / 잊지 않고 할 일 |\n| **stop / try** | 중단·목적 / 시험·노력 |\n\n### 용법별 예문\n\n**enjoy / avoid** — V-ing\n\n- I enjoy reading. Avoid driving at night.  \n  독서를 즐겨. 밤 운전은 피하자.\n\n**remember** — 기억 / 잊지 않고 할 일\n\n- I remember locking the door. Remember to lock the door.  \n  문을 잠갔던 기억이 있어. 잊지 말고 문 잠가.\n\n**stop / try** — 중단·목적 / 시험·노력\n\n- I stopped drinking coffee. I stopped to drink coffee.  \n  커피 마시는 것을 그만뒀어. 커피를 마시려고 멈췄어.\n\n### 자주 하는 실수와 교정\n\n- I'm looking forward to meet you. → I'm looking forward to meeting you. (to가 전치사)\n\n### 영작 연습\n\n1. 책 읽는 걸 좋아해.\n2. 문 잠그는 것 잊지 마.\n3. 너를 다시 만날 생각에 기대돼.\n\n**예시 답안**\n\n1. I enjoy reading books.\n2. Remember to lock the door.\n3. I'm looking forward to seeing you again.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "participles",
+      "category": "준동사",
+      "title": "현재분사와 과거분사 · 분사구문",
+      "body": "**기본 형태:** `V-ing / p.p. · V-ing, S + V`\n\n현재분사는 능동·진행 관계, 과거분사는 수동·완료 관계를 나타내는 경우가 많습니다. 감정형용사에서 -ing는 감정을 일으키는 성질, -ed는 감정을 느끼는 상태입니다. 분사구문은 보통 주절 주어와 의미상 주어가 같아야 합니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **현재분사** | 능동·진행 수식 |\n| **과거분사** | 수동 수식 |\n| **감정·분사구문** | boring/bored · V-ing |\n\n### 용법별 예문\n\n**현재분사** — 능동·진행 수식\n\n- The man waiting outside is my colleague.  \n  밖에서 기다리는 남자는 내 동료야.\n\n**과거분사** — 수동 수식\n\n- The files attached to the email are important.  \n  메일에 첨부된 파일은 중요해.\n\n**감정·분사구문** — boring/bored · V-ing\n\n- The movie was boring, so I was bored. Walking home, I met Jane.  \n  영화가 지루해서 나도 지루했어. 집에 걸어가다가 제인을 만났어.\n\n### 자주 하는 실수와 교정\n\n- I am boring. (내가 지루한 사람) → I am bored. (내가 지루함을 느낌)\n\n### 영작 연습\n\n1. 나는 그 소식에 놀랐어.\n2. 저기 서 있는 사람은 누구야?\n3. 어제 보낸 파일을 확인해 줘.\n\n**예시 답안**\n\n1. I was surprised by the news.\n2. Who is the person standing over there?\n3. Please check the file sent yesterday.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "relative-pronouns",
+      "category": "절과 접속",
+      "title": "관계대명사 who / whom / which / that / whose",
+      "body": "**기본 형태:** `선행사 + 관계대명사 + 불완전한 절`\n\n관계대명사는 앞 명사를 설명하면서 관계절 안에서 주어·목적어·소유격 역할을 합니다. 목적격은 제한적 관계절에서 생략할 수 있지만 주격은 일반적으로 생략할 수 없습니다. 쉼표가 있는 계속적 용법에는 that을 쓰지 않습니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **사람** | who/whom/that |\n| **사물** | which/that · 목적격 생략 |\n| **소유·추가 설명** | whose / , who/which |\n\n### 용법별 예문\n\n**사람** — who/whom/that\n\n- The woman who called me is my manager.  \n  내게 전화한 여성은 상사야.\n\n**사물** — which/that · 목적격 생략\n\n- This is the book (that) I bought yesterday.  \n  이게 내가 어제 산 책이야.\n\n**소유·추가 설명** — whose / , who/which\n\n- I know a man whose son plays chess. My car, which is ten years old, still runs well.  \n  아들이 체스를 두는 남자를 알아. 내 차는 10년 됐는데 아직 잘 달려.\n\n### 자주 하는 실수와 교정\n\n- The person who he called me… → The person who called me… (who가 주어 역할이므로 he 제거)\n\n### 영작 연습\n\n1. 내가 찾던 책이야.\n2. 내게 도움을 준 사람이야.\n3. 아버지가 의사인 친구가 있어.\n\n**예시 답안**\n\n1. This is the book (that) I was looking for.\n2. This is the person who helped me.\n3. I have a friend whose father is a doctor.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "relative-adverbs",
+      "category": "절과 접속",
+      "title": "관계부사 where / when / why / how",
+      "body": "**기본 형태:** `선행사 + 관계부사 + 완전한 절`\n\n관계부사는 관계절 안에서 장소·시간·이유의 부사 역할을 합니다. where는 in/at which, when은 at/on which, why는 for which로 바꿀 수 있는 경우가 많습니다. how는 보통 the way와 함께 중복하지 않습니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **where** | 장소 |\n| **when / why** | 시간·이유 |\n| **how / the way** | 방법 |\n\n### 용법별 예문\n\n**where** — 장소\n\n- This is the café where we first met.  \n  여기가 우리가 처음 만난 카페야.\n\n**when / why** — 시간·이유\n\n- I remember the day when we met. That's why I called.  \n  우리가 만난 날을 기억해. 그래서 전화한 거야.\n\n**how / the way** — 방법\n\n- That's how I solved the problem. I like the way you explained it.  \n  그게 내가 문제를 해결한 방법이야. 네 설명 방식이 마음에 들어.\n\n### 자주 하는 실수와 교정\n\n- the way how you work → the way you work / how you work\n\n### 영작 연습\n\n1. 여기가 내가 일하는 곳이야.\n2. 우리가 여행했던 날을 기억해.\n3. 그게 내가 늦은 이유야.\n\n**예시 답안**\n\n1. This is where I work.\n2. I remember the day when we traveled.\n3. That's why I was late.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "noun-clauses",
+      "category": "절과 접속",
+      "title": "명사절 that / whether / if / 의문사",
+      "body": "**기본 형태:** `that + S + V / whether·if + S + V / wh- + S + V`\n\n명사절은 문장에서 주어·목적어·보어 역할을 합니다. 간접의문문은 평서문 어순을 사용합니다. whether는 전치사 뒤와 whether to V 등에 사용하며 if보다 범위가 넓습니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **that** | 사실·생각 |\n| **whether / if** | ~인지 아닌지 |\n| **의문사절** | 간접의문문 |\n\n### 용법별 예문\n\n**that** — 사실·생각\n\n- I think (that) he's right.  \n  그가 맞다고 생각해.\n\n**whether / if** — ~인지 아닌지\n\n- I don't know whether she'll come.  \n  그녀가 올지 모르겠어.\n\n**의문사절** — 간접의문문\n\n- Do you know where he lives?  \n  그가 어디에 사는지 알아?\n\n### 자주 하는 실수와 교정\n\n- I don't know where does he live. → I don't know where he lives.\n\n### 영작 연습\n\n1. 그가 올지 모르겠어.\n2. 몇 시에 시작하는지 알아?\n3. 네 말이 맞다고 생각해.\n\n**예시 답안**\n\n1. I don't know if he'll come.\n2. Do you know what time it starts?\n3. I think you're right.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "conjunctions",
+      "category": "절과 접속",
+      "title": "접속사 and / but / or / so / because",
+      "body": "**기본 형태:** `절 + 접속사 + 절`\n\n등위접속사는 문법적 지위가 같은 요소를 연결하고, 종속접속사는 이유·조건·시간 등의 종속절을 이끕니다. because 뒤에는 절, because of 뒤에는 명사구가 옵니다. 논리 연결을 위해 같은 관계의 접속사를 중복하지 않습니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **and / but / or** | 추가·대조·선택 |\n| **so / because** | 결과 / 이유 |\n| **although / despite** | 양보: 절 / 명사구 |\n\n### 용법별 예문\n\n**and / but / or** — 추가·대조·선택\n\n- I was tired, but I kept working.  \n  피곤했지만 계속 일했어.\n\n**so / because** — 결과 / 이유\n\n- I was late because the traffic was bad.  \n  교통이 막혀서 늦었어.\n\n**although / despite** — 양보: 절 / 명사구\n\n- Although it rained, we went out. Despite the rain, we went out.  \n  비가 왔지만 우리는 밖에 나갔어.\n\n### 자주 하는 실수와 교정\n\n- Because I was tired, so I went home. → Because I was tired, I went home. / I was tired, so I went home.\n\n### 영작 연습\n\n1. 비가 와서 집에 있었어.\n2. 피곤하지만 조금 더 일할게.\n3. 비에도 불구하고 출발했어.\n\n**예시 답안**\n\n1. I stayed home because it was raining.\n2. I'm tired, but I'll work a little longer.\n3. We set off despite the rain.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "adverb-clauses",
+      "category": "절과 접속",
+      "title": "부사절 · when / while / if / unless / until / since",
+      "body": "**기본 형태:** `종속접속사 + S + V, S + V`\n\n부사절은 주절의 시간·조건·이유·양보를 설명합니다. while은 동시 진행이나 대조, until은 어떤 시점까지 지속, by는 마감 시점을 나타냅니다. 미래 시간·조건 부사절에서는 일반적으로 현재시제를 씁니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **when / while** | 시점 / 동시 진행 |\n| **if / unless** | 조건 / ~하지 않는 한 |\n| **until / since** | ~까지 / ~이래로 |\n\n### 용법별 예문\n\n**when / while** — 시점 / 동시 진행\n\n- Call me when you get home. I cooked while he studied.  \n  집에 도착하면 전화해. 그가 공부하는 동안 요리했어.\n\n**if / unless** — 조건 / ~하지 않는 한\n\n- If it rains, we'll stay home. I won't go unless you come.  \n  비가 오면 집에 있을 거야. 네가 오지 않으면 가지 않을 거야.\n\n**until / since** — ~까지 / ~이래로\n\n- Wait until I get back. I've known her since we were kids.  \n  내가 돌아올 때까지 기다려. 어릴 때부터 그녀를 알고 있어.\n\n### 자주 하는 실수와 교정\n\n- If it will rain tomorrow, I'll stay home. → If it rains tomorrow, I'll stay home.\n\n### 영작 연습\n\n1. 도착하면 연락해 줘.\n2. 너와 함께 가지 않으면 안 갈 거야.\n3. 끝날 때까지 기다릴게.\n\n**예시 답안**\n\n1. Let me know when you arrive.\n2. I won't go unless you come with me.\n3. I'll wait until it's over.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "prepositions-time-place",
+      "category": "전치사와 수식어",
+      "title": "전치사 at / in / on · 시간과 장소",
+      "body": "**기본 형태:** `전치사 + 명사(구) 또는 동명사`\n\nat은 특정 시점·지점, on은 날짜·표면, in은 긴 시간 단위·공간 내부에 사용되는 경우가 많습니다. 장소에서는 관용적 결합도 함께 학습해야 합니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **at** | 시각·점 |\n| **on** | 요일·날짜·표면 |\n| **in** | 월·연도·공간 |\n\n### 용법별 예문\n\n**at** — 시각·점\n\n- at seven / at the station  \n  7시에 / 역에서\n\n**on** — 요일·날짜·표면\n\n- on Monday / on the wall  \n  월요일에 / 벽에\n\n**in** — 월·연도·공간\n\n- in December / in the room  \n  12월에 / 방 안에\n\n### 자주 하는 실수와 교정\n\n- in Monday → on Monday; at the morning → in the morning (단, at night)\n\n### 영작 연습\n\n1. 월요일 9시에 만나자.\n2. 나는 수원에 살고 있어.\n3. 열쇠가 탁자 위에 있어.\n\n**예시 답안**\n\n1. Let's meet at nine on Monday.\n2. I live in Suwon.\n3. The keys are on the table.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "prepositions-movement",
+      "category": "전치사와 수식어",
+      "title": "전치사 to / for / from / by / with",
+      "body": "**기본 형태:** `V + 전치사 + 명사구`\n\nto는 방향·수신자, for는 목적·수혜자·기간, from은 출발점·출처, by는 수단·마감, with는 동반·도구를 나타낼 수 있습니다. 전치사는 개별 동사와 결합해 의미가 달라집니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **to / for** | 이동·수신 / 목적·수혜 |\n| **from / by** | 출발·출처 / 수단·기한 |\n| **with / without** | 동반·도구 / 없이 |\n\n### 용법별 예문\n\n**to / for** — 이동·수신 / 목적·수혜\n\n- I sent the file to Amy. I bought a gift for Amy.  \n  에이미에게 파일을 보냈어. 에이미를 위해 선물을 샀어.\n\n**from / by** — 출발·출처 / 수단·기한\n\n- I came from work by bus. Finish it by Friday.  \n  직장에서 버스로 왔어. 금요일까지 끝내.\n\n**with / without** — 동반·도구 / 없이\n\n- I cut it with a knife. Don't leave without me.  \n  칼로 잘랐어. 나 없이 떠나지 마.\n\n### 자주 하는 실수와 교정\n\n- arrive to the station → arrive at the station / get to the station (arrive in a city)\n\n### 영작 연습\n\n1. 금요일까지 보고서를 보내 줘.\n2. 나는 버스로 출근해.\n3. 친구와 함께 여행할 거야.\n\n**예시 답안**\n\n1. Please send the report by Friday.\n2. I go to work by bus.\n3. I'm going to travel with a friend.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "adjectives-adverbs",
+      "category": "전치사와 수식어",
+      "title": "형용사·부사 · 위치와 의미",
+      "body": "**기본 형태:** `형용사 + 명사 / 연결동사 + 형용사 / 동사·형용사·부사 + 부사`\n\n형용사는 명사나 보어를 수식·설명하고 부사는 동사·형용사·다른 부사·문장 전체를 수식합니다. look, feel, smell 등 연결동사로 쓰일 때는 주어 상태를 설명하는 형용사가 옵니다. hard와 hardly의 의미는 다릅니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **형용사** | 명사·보어 |\n| **부사** | 동작 방법 |\n| **빈도·의미 차이** | usually / hard / hardly |\n\n### 용법별 예문\n\n**형용사** — 명사·보어\n\n- It's a beautiful day. The soup tastes good.  \n  아름다운 날이야. 수프 맛이 좋아.\n\n**부사** — 동작 방법\n\n- She speaks English fluently.  \n  그녀는 영어를 유창하게 말해.\n\n**빈도·의미 차이** — usually / hard / hardly\n\n- I usually get up early. He works hard. I hardly know him.  \n  보통 일찍 일어나. 그는 열심히 일해. 나는 그를 거의 몰라.\n\n### 자주 하는 실수와 교정\n\n- She looks happily. → She looks happy. (행복해 보인다면 happy)\n\n### 영작 연습\n\n1. 그는 정말 빠르게 달려.\n2. 이 음식은 맛있어 보여.\n3. 나는 거의 늦지 않아.\n\n**예시 답안**\n\n1. He runs really fast.\n2. This food looks delicious.\n3. I'm hardly ever late.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "comparatives",
+      "category": "전치사와 수식어",
+      "title": "비교급·최상급·동등비교",
+      "body": "**기본 형태:** `-er/more + than / the -est/most / as + 원급 + as`\n\n짧은 형용사는 보통 -er/-est, 긴 형용사는 more/most를 사용합니다. good/well → better → best 등 불규칙 형태에 주의합니다. 비교급 강조는 much, far, a little 등을 사용합니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **비교급** | 더 ~하다 |\n| **최상급** | 가장 ~ |\n| **동등비교** | ~만큼 |\n\n### 용법별 예문\n\n**비교급** — 더 ~하다\n\n- This chair is more comfortable than it looks.  \n  이 의자는 보기보다 편해.\n\n**최상급** — 가장 ~\n\n- This is the best option for us.  \n  이게 우리에게 가장 좋은 선택이야.\n\n**동등비교** — ~만큼\n\n- It's not as expensive as I expected.  \n  생각했던 것만큼 비싸지 않아.\n\n### 자주 하는 실수와 교정\n\n- This puzzle is more difficulty than it looks. → This puzzle is more difficult than it looks. (difficulty는 명사)\n\n### 영작 연습\n\n1. 이 길은 보기보다 가파르다.\n2. 오늘이 이번 주 중 가장 바쁜 날이야.\n3. 생각보다 훨씬 쉬워.\n\n**예시 답안**\n\n1. This trail is steeper than it looks.\n2. Today is the busiest day of the week.\n3. It's much easier than I expected.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "passive",
+      "category": "응용 문법",
+      "title": "수동태 · be / get + p.p.",
+      "body": "**기본 형태:** `be + 과거분사 / get + 과거분사`\n\n행위의 대상이나 결과에 초점을 둘 때 수동태를 사용합니다. 시제는 be동사가 담당하고 본동사는 과거분사로 바뀝니다. 행위자가 중요하면 by로 표시합니다. 모든 동사가 수동태로 바뀌는 것은 아닙니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **현재·과거** | is/was + p.p. |\n| **완료·미래** | has been / will be + p.p. |\n| **get 수동태** | 구어체 사건·변화 |\n\n### 용법별 예문\n\n**현재·과거** — is/was + p.p.\n\n- The office is cleaned every day. The door was repaired yesterday.  \n  사무실은 매일 청소돼. 문은 어제 수리됐어.\n\n**완료·미래** — has been / will be + p.p.\n\n- The report has been submitted. The package will be delivered tomorrow.  \n  보고서는 제출됐어. 소포는 내일 배송될 거야.\n\n**get 수동태** — 구어체 사건·변화\n\n- My phone got damaged.  \n  휴대폰이 손상됐어.\n\n### 자주 하는 실수와 교정\n\n- The accident was happened yesterday. → The accident happened yesterday. (happen은 자동사)\n\n### 영작 연습\n\n1. 파일이 이미 전송됐어.\n2. 회의가 취소됐어.\n3. 내일 결과가 발표될 거야.\n\n**예시 답안**\n\n1. The file has already been sent.\n2. The meeting was canceled.\n3. The results will be announced tomorrow.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "conditionals",
+      "category": "응용 문법",
+      "title": "가정법·조건문 if / wish",
+      "body": "**기본 형태:** `if + 현재, will + V / if + 과거, would + V / if + had p.p., would have p.p.`\n\n실현 가능한 미래 조건에는 현재형, 현재의 비현실적 가정에는 과거형, 과거 사실과 반대되는 가정에는 과거완료를 씁니다. wish + 과거는 현재 아쉬움, wish + had p.p.는 과거 아쉬움입니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **현실 조건** | if 현재 + will |\n| **현재 가정** | if 과거 + would |\n| **과거 가정** | if had p.p. + would have p.p. |\n\n### 용법별 예문\n\n**현실 조건** — if 현재 + will\n\n- If I have time tomorrow, I'll call you.  \n  내일 시간이 있으면 전화할게.\n\n**현재 가정** — if 과거 + would\n\n- If I were you, I'd apologize.  \n  내가 너라면 사과하겠어.\n\n**과거 가정** — if had p.p. + would have p.p.\n\n- If I had left earlier, I would have caught the train.  \n  더 일찍 나왔더라면 기차를 탔을 텐데.\n\n### 자주 하는 실수와 교정\n\n- If I would have time, I would go. → If I had time, I would go. (현재 가정)\n\n### 영작 연습\n\n1. 시간이 있으면 연락할게.\n2. 내가 너라면 기다리겠어.\n3. 더 공부했더라면 좋았을 텐데.\n\n**예시 답안**\n\n1. If I have time, I'll contact you.\n2. If I were you, I'd wait.\n3. I wish I had studied more.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "reported-speech",
+      "category": "응용 문법",
+      "title": "직접화법과 간접화법",
+      "body": "**기본 형태:** `say (that) + 절 / tell + 사람 + 절 / ask + 사람 + to V`\n\n발언을 전달할 때 say와 tell의 구조가 다릅니다. 과거 시점에서 전달하면 시제가 뒤로 이동하는 경우가 많지만 여전히 사실이라면 현재형을 유지할 수도 있습니다. 간접의문문에서는 평서문 어순입니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **say / tell** | 말하기·전달 |\n| **ask + 의문절** | 질문 전달 |\n| **ask/tell + 목적어 + to** | 요청·지시 |\n\n### 용법별 예문\n\n**say / tell** — 말하기·전달\n\n- She said she was busy. She told me she was busy.  \n  그녀는 바쁘다고 했어. 내게 바쁘다고 말했어.\n\n**ask + 의문절** — 질문 전달\n\n- He asked me where I lived.  \n  그는 내가 어디에 사는지 물었어.\n\n**ask/tell + 목적어 + to** — 요청·지시\n\n- She asked me to send the file.  \n  그녀는 내게 파일을 보내 달라고 했어.\n\n### 자주 하는 실수와 교정\n\n- She said me she was tired. → She told me she was tired. / She said she was tired.\n\n### 영작 연습\n\n1. 그는 늦을 거라고 했어.\n2. 그녀는 어디에 가는지 물었어.\n3. 그가 내게 기다리라고 했어.\n\n**예시 답안**\n\n1. He said he would be late.\n2. She asked where I was going.\n3. He told me to wait.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "causative-perception",
+      "category": "응용 문법",
+      "title": "사역동사와 지각동사",
+      "body": "**기본 형태:** `make/let/have + O + V / get + O + to V / see/hear + O + V 또는 V-ing`\n\nmake는 강제로 또는 결과적으로 행동하게 함, let은 허락, have는 지시·서비스, get은 설득·조치를 뜻할 수 있습니다. 지각동사 뒤 원형은 사건 전체, -ing는 진행 장면에 초점을 둡니다. make의 수동태에는 to가 돌아옵니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **make / let** | 시키다 / 허락하다 |\n| **have / get** | 시키다·서비스 |\n| **see / hear** | 전체 동작 / 진행 |\n\n### 용법별 예문\n\n**make / let** — 시키다 / 허락하다\n\n- The joke made me laugh. Let me explain.  \n  농담이 나를 웃게 했어. 설명하게 해 줘.\n\n**have / get** — 시키다·서비스\n\n- I had my car repaired. I got him to help me.  \n  차를 수리받았어. 그가 도와주도록 했어.\n\n**see / hear** — 전체 동작 / 진행\n\n- I saw him cross the street. I heard her singing.  \n  그가 길을 건너는 것을 봤어. 그녀가 노래하는 것을 들었어.\n\n### 자주 하는 실수와 교정\n\n- She made me to wait. → She made me wait. (수동: I was made to wait.)\n\n### 영작 연습\n\n1. 그 소식이 나를 웃게 했어.\n2. 휴대폰을 수리받았어.\n3. 아이들이 밖에서 노는 걸 봤어.\n\n**예시 답안**\n\n1. The news made me smile.\n2. I had my phone repaired.\n3. I saw the kids playing outside.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "phrasal-verbs",
+      "category": "실전 회화 표현",
+      "title": "구동사 · 동사 + 부사·전치사",
+      "body": "**기본 형태:** `동사 + particle (up, off, out, back 등)`\n\n구동사는 동사와 짧은 부사·전치사가 결합해 관용적 의미를 가집니다. 분리 가능한 구동사의 대명사 목적어는 보통 가운데에 둡니다. look after처럼 분리할 수 없는 표현은 통째로 외웁니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **분리 가능** | turn off / pick up |\n| **분리 불가** | look after / run into |\n| **자동사형** |  show up / get up |\n\n### 용법별 예문\n\n**분리 가능** — turn off / pick up\n\n- Turn off the light. Turn it off. I'll pick you up.  \n  불 꺼. 그걸 꺼. 데리러 갈게.\n\n**분리 불가** — look after / run into\n\n- She looks after her nephew. I ran into an old friend.  \n  조카를 돌봐. 옛 친구를 우연히 만났어.\n\n**자동사형** —  show up / get up\n\n- He didn't show up. I get up early.  \n  그는 나타나지 않았어. 일찍 일어나.\n\n### 자주 하는 실수와 교정\n\n- Pick up me at seven. → Pick me up at seven. (대명사는 가운데)\n\n### 영작 연습\n\n1. 7시에 나를 데리러 와 줘.\n2. 옛 친구를 우연히 만났어.\n3. 문제를 해결할 방법을 찾아야 해.\n\n**예시 답안**\n\n1. Pick me up at seven, please.\n2. I ran into an old friend.\n3. We need to figure out how to solve the problem.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    },
+    {
+      "id": "idiomatic-patterns",
+      "category": "실전 회화 표현",
+      "title": "관용어구와 고빈도 회화 패턴",
+      "body": "**기본 형태:** `고정 표현 + 바꿔 쓸 부분`\n\n관용 표현은 개별 단어를 직역하기보다 전체 의미와 문법 형태를 함께 학습합니다. be supposed to는 예정·기대·의무, just in case는 대비, lose track of time은 시간 가는 줄 모르는 상황에 자연스럽습니다.\n\n### 용법과 핵심 차이\n\n| 표현·용법 | 핵심 의미 |\n| --- | --- |\n| **be supposed to + V** | ~하기로 되어 있다 |\n| **just in case + 절** | 혹시 모르니 대비 |\n| **lose track of time / no wonder** | 시간 가는 줄 모르다 / 어쩐지 |\n\n### 용법별 예문\n\n**be supposed to + V** — ~하기로 되어 있다\n\n- I'm supposed to pick up my son today.  \n  오늘 아들을 데리러 가기로 되어 있어.\n\n**just in case + 절** — 혹시 모르니 대비\n\n- I took an umbrella just in case it rained.  \n  혹시 비가 올까 봐 우산을 가져갔어.\n\n**lose track of time / no wonder** — 시간 가는 줄 모르다 / 어쩐지\n\n- I lost track of time while reading. No wonder you're tired.  \n  책 읽다가 시간 가는 줄 몰랐어. 어쩐지 피곤하더라.\n\n### 자주 하는 실수와 교정\n\n- I lost track of the time when reading. → I lost track of time while reading. (관용구 lose track of time)\n\n### 영작 연습\n\n1. 오후까지 보고서를 보내기로 되어 있어.\n2. 혹시 모르니 현금을 조금 가져갔어.\n3. 레고를 조립하다 시간 가는 줄 몰랐어.\n\n**예시 답안**\n\n1. I'm supposed to send the report by this afternoon.\n2. I took some cash just in case.\n3. I lost track of time while assembling LEGO.\n\n※ 예시 답안 이외에도 문맥에 맞는 자연스러운 표현은 정답이 될 수 있습니다.\n"
+    }
+  ]
+}

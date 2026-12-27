@@ -17,7 +17,7 @@ from openai import OpenAI, RateLimitError, APIStatusError, APIConnectionError, A
 # ---------------------------------------------------------
 APP_DIR = Path(__file__).resolve().parent
 load_dotenv(dotenv_path=APP_DIR / ".env")
-APP_VERSION = "v5.4.1 - mobile calendar"
+APP_VERSION = "v5.5 - grammar curriculum"
 DB_PATH = APP_DIR / "english_learning.db"
 MODEL_NAME = os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip()
 DAILY_API_LIMIT = max(1, int(os.getenv("DAILY_API_LIMIT", "30")))
@@ -929,9 +929,12 @@ if page == "문장 학습":
 # 페이지 2: 학습장
 # ---------------------------------------------------------
 elif page == "영어 문법":
-    from grammar_page import render_grammar_page
-
-    render_grammar_page(get_connection)
+    import importlib
+    import grammar_page
+    if getattr(grammar_page, "GRAMMAR_CURRICULUM_REVISION", None) != "5.5":
+        importlib.invalidate_caches()
+        grammar_page = importlib.reload(grammar_page)
+    grammar_page.render_grammar_page(get_connection)
 
 elif page == "Everyday Expression":
     # Streamlit can keep imported Python modules in memory after a Git update,
@@ -1006,5 +1009,3 @@ elif page == "나의 학습장":
 else:
     st.title("사용 안내")
     st.markdown("한국어 문장을 입력하면 자연스러운 영어 회화 표현과 유사 예문 5개를 생성합니다.")
-
-
